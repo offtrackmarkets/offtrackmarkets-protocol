@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OFFTRACK | Round-based markets, running through Elysium</title>
+  <meta name="description" content="Elysium-native rounds: scan, commit, close out, publish. Follow our live board while treasury figures take shape.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="%%THEME%%">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OFFTRACK">
+  <meta property="og:url" content="https://offtrack.markets/">
+  <meta property="og:title" content="OFFTRACK | Round-based markets, running through Elysium">
+  <meta property="og:description" content="Scan, commit, close out, publish. Live Elysium board.">
+  <meta property="og:image" content="https://offtrack.markets/brand/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@offtrack_markets">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="bar">
+    <div class="wrap bar-in">
+      <a class="wordmark" href="#hero" aria-label="OFFTRACK home">
+        <img src="brand/logo-sm.png" alt="" width="30" height="30">
+        <span>OFFTRACK</span>
+      </a>
+      <nav class="links" aria-label="Sections">
+        <a href="#market">Board</a>
+        <a href="#loop">Rounds</a>
+        <a href="#treasury">Treasury</a>
+        <a href="#chain">Chain</a>
+      </nav>
+      <div class="social">
+        <a id="socialX" class="soc" aria-label="X">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a id="socialGh" class="soc" aria-label="GitHub">
+          <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="ca-strip">
+    <div class="wrap">
+      <button id="ca" class="ca" type="button" data-mode="pending" disabled>
+        <span class="ca-tag">CA</span>
+        <span id="caText" class="ca-text">Contract address not announced yet</span>
+        <span id="caHint" class="ca-hint">Soon</span>
+      </button>
+      <span id="caLive" class="sr" aria-live="polite"></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="hero" class="hero">
+    <div class="mesh" aria-hidden="true">
+      <span class="blob b1" data-depth="0.5"></span>
+      <span class="blob b2" data-depth="0.8"></span>
+      <span class="blob b3" data-depth="0.3"></span>
+    </div>
+    <div class="stars" aria-hidden="true" data-depth="0.2"></div>
+    <div class="wrap hero-in">
+      <div class="hero-copy" data-depth="0.15">
+        <div id="statusPill" class="pill" role="status">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="statusText">Market live</span>
+          <span class="pill-sep" aria-hidden="true">/</span>
+          <span data-chain="name">Elysium</span>
+        </div>
+        <h1>Markets move.<br><em>We keep the receipts.</em></h1>
+        <p class="lede">OFFTRACK moves in rounds across Elysium. Each pass samples prices, commits capital, closes out, then logs everything openly. Scroll down: our board stays awake day and night.</p>
+        <div class="cta">
+          <a class="btn" href="#market">See the board</a>
+          <a class="btn ghost" href="#chain">Add Elysium</a>
+        </div>
+        <dl class="tape">
+          <div><dt>Network</dt><dd data-chain="name">Elysium</dd></div>
+          <div><dt>Chain ID</dt><dd class="num" data-chain="id">99901</dd></div>
+          <div><dt>Gas token</dt><dd data-chain="cur">HYPE</dd></div>
+        </dl>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="beams" data-depth="0.35"><i></i><i></i><i></i><i></i></div>
+        <div class="ring r1" data-depth="0.6"></div>
+        <div class="ring r2" data-depth="0.7"></div>
+        <img class="hero-logo" data-depth="1" src="brand/logo.png" alt="" width="512" height="512" fetchpriority="high">
+        <div class="plinth" data-depth="0.5"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-label="Live market ticker" role="marquee">
+    <div id="tickerTrack" class="ticker-track is-empty"></div>
+    <div class="ticker-skel" aria-hidden="true"><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i></div>
+  </div>
+
+  <div class="wrap home">
+    <section id="market" class="sec" aria-labelledby="h-market">
+      <div class="section-head" data-reveal>
+        <h2 id="h-market">Market board</h2>
+        <span class="label">Ranked on 24h turnover</span>
+      </div>
+      <div class="board" data-reveal>
+        <div class="board-cols" aria-hidden="true">
+          <span>#</span><span>Asset</span><span class="r">Price</span><span class="r">Day move</span><span class="r">Volume</span><span class="r">Liquidity</span>
+        </div>
+        <ol id="board" class="rows"></ol>
+        <p id="boardNote" class="board-note" hidden role="status"></p>
+      </div>
+    </section>
+
+    <section id="loop" class="sec" aria-labelledby="h-loop">
+      <div class="section-head" data-reveal>
+        <h2 id="h-loop">Round anatomy</h2>
+        <span class="label">Four beats on loop</span>
+      </div>
+      <div class="steps">
+        <article class="step" data-spot data-reveal data-group="steps"><span class="step-n num">01</span><h3>Scan</h3><p>Price feeds get sampled and merged into one working view of conditions.</p></article>
+        <article class="step" data-spot data-reveal data-group="steps"><span class="step-n num">02</span><h3>Call</h3><p>Pick a stance, size it, cap exposure, write down why.</p></article>
+        <article class="step" data-spot data-reveal data-group="steps"><span class="step-n num">03</span><h3>Settle</h3><p>Results close out against our ledger, profit or loss alike.</p></article>
+        <article class="step" data-spot data-reveal data-group="steps"><span class="step-n num">04</span><h3>Publish</h3><p>Finished rounds go up openly for anyone to audit.</p></article>
+      </div>
+      <div class="duo">
+        <article class="card" data-spot data-reveal data-group="duo">
+          <h3>Why rounds</h3>
+          <p>Short cycles keep each decision small enough to grade. Slips stay small and visible while sound habits stack up.</p>
+        </article>
+        <article class="card" data-spot data-reveal data-group="duo">
+          <h3>Why an open ledger</h3>
+          <p>An unverifiable claim is just a vibe. Here every decision sits beside reasoning plus result; outcomes speak without help.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="treasury" class="sec" aria-labelledby="h-treasury">
+      <div class="section-head" data-reveal>
+        <h2 id="h-treasury">Treasury</h2>
+        <span class="label">Where results add up</span>
+      </div>
+      <div class="stats">
+        <article class="card stat" data-spot data-reveal data-group="stats"><span class="label">Treasury value</span><b class="num big">· · · · ·</b><span class="sub">Shows once initial round closes</span></article>
+        <article class="card stat" data-spot data-reveal data-group="stats"><span class="label">Rounds settled</span><b class="num big">· · · · ·</b><span class="sub">Tallied straight off our ledger</span></article>
+        <article class="card stat" data-spot data-reveal data-group="stats"><span class="label">Live exposure</span><b class="num big">· · · · ·</b><span class="sub">Itemised with size and rationale</span></article>
+      </div>
+    </section>
+
+    <section id="chain" class="sec" aria-labelledby="h-chain">
+      <div class="section-head" data-reveal>
+        <h2 id="h-chain">Connect to Elysium</h2>
+        <span class="label">Network details</span>
+      </div>
+      <div class="card chain" data-spot data-reveal>
+        <dl class="kv">
+          <div><dt>Network</dt><dd id="chainName">Elysium</dd></div>
+          <div><dt>Chain ID</dt><dd id="chainId" class="num">99901</dd></div>
+          <div><dt>Currency</dt><dd id="chainCur">HYPE</dd></div>
+          <div><dt>RPC</dt><dd id="chainRpc" class="mono">rpc.elysium.kinetiq.xyz</dd></div>
+          <div><dt>Explorer</dt><dd><a id="explorerLink" class="mono">· · ·</a></dd></div>
+        </dl>
+        <div class="chain-act">
+          <button id="addChain" class="btn" type="button">Add to wallet</button>
+          <p id="chainMsg" class="label" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="wordmark" href="#hero" aria-label="Back to top"><img src="brand/logo-sm.png" alt="" width="30" height="30"><span>OFFTRACK</span></a>
+    <p class="label">Figures here are for information only, pulled from open market feeds. Zero recommendation to buy or sell is intended.</p>
+    <span class="label mono">offtrack.markets</span>
+  </div>
+</footer>
+</body>
+</html>

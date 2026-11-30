@@ -1,0 +1,16 @@
+{
+  "name": "offtrack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OFFTRACK: the round-by-round market engine on Elysium.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/gates.mjs",
+    "serve": "node scripts/serve.mjs",
+    "gates": "node scripts/gates.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}
